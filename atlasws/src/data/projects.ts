@@ -36,7 +36,8 @@ export interface Project {
   subtitulo: string;
   tagline: string;
   categoria: string;
-  estado: "Activo" | "En desarrollo" | "Beta" | "Completado" | "Premiado";
+  // Mismas etiquetas de estado que el resto del sitio (skill de marca).
+  estado: "Validado" | "MVP" | "En desarrollo" | "Concepto" | "Investigación";
   año: string;
   descripcion: string;
   features: string[];
@@ -70,7 +71,7 @@ export const projects: Project[] = [
     subtitulo: "Agrotecnología con IA, premiada internacionalmente",
     tagline: "Germinar, cultivar y monitorear — desde tu casa hasta entornos extremos",
     categoria: "Inteligencia ciberfísica / AgroTech",
-    estado: "Premiado",
+    estado: "MVP",
     año: "2017–2026",
     demoUrl: "https://harvestt-production.up.railway.app",
     repoUrl: "https://github.com/Ecamposg95/harvestt",
@@ -146,7 +147,13 @@ export const projects: Project[] = [
     subtitulo: "Sistema Integral de Gestión y Modernización Administrativa",
     tagline: "Gobierno digital, operación inteligente",
     categoria: "GovTech / Sector Público",
-    estado: "En desarrollo",
+    estado: "Concepto",
+    novedad: {
+      titulo: "Dónde está hoy",
+      texto:
+        "La suite está definida a nivel de producto: los módulos de esta ficha describen el diseño, no software disponible. El primer módulo que llevamos a código atiende a organismos operadores de agua y funciona como demostración con datos de ejemplo.",
+      estado: "MVP",
+    },
     año: "2026",
     division: "Atlas GovTech",
     descripcion:
@@ -209,17 +216,15 @@ export const projects: Project[] = [
       "Open Cashback es una plataforma abierta y API-first de cashback, lealtad y recompensas programables para comercios físicos y digitales. Cada compra genera valor de regreso para el cliente —cashback, puntos o saldo de recompensa— mientras el negocio obtiene datos accionables de recompra, frecuencia y lifetime value. Arranca como un ledger transaccional confiable en PostgreSQL y está diseñada para evolucionar hacia una capa blockchain de auditoría: hashes de integridad, batch anchoring y, eventualmente, smart contracts y recompensas tokenizadas. Se integra con POS, ERP y e-commerce, y forma parte del ecosistema de productos de Atlas Tech.",
     features: [
       "Wallet de recompensas por cliente",
-      "Motor de reglas de cashback configurable",
+      "Cashback con tasa configurable por organización",
       "Ledger transaccional auditable (fuente de verdad)",
-      "Flujo de redención con validaciones antifraude",
-      "Motor de campañas por fecha, categoría y sucursal",
-      "API-first para POS, ERP y e-commerce con webhooks",
-      "Arquitectura multi-tenant por organización y sucursal",
-      "Hashes de integridad encadenados + batch anchoring on-chain",
-      "Idempotencia en ventas, cashback y redenciones",
-      "Reportes de pasivo, redención y comportamiento comercial",
+      "Redención de saldo y reverso por cancelación",
+      "Hashes de integridad encadenados en cada movimiento",
+      "Idempotencia en ventas",
+      "Reportes básicos de emisión y redención",
+      "En la hoja de ruta: autenticación por API key y webhooks, motor de campañas, expiraciones, validaciones antifraude y anclaje en cadena (hoy simulado)",
     ],
-    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "React", "Solidity", "Hardhat", "Web3.py"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "React", "Solidity", "Hardhat"],
     industrias: [
       "Retail y conveniencia",
       "Restaurantes y cafeterías",
@@ -230,8 +235,14 @@ export const projects: Project[] = [
       "Gimnasios y clínicas",
       "Marketplaces",
     ],
-    pricingDesde: "SaaS + add-on",
-    pricingDesc: "Modelo SaaS por comercio o sucursal, comisión por transacción, white-label para marcas y add-on premium para Atlas POS / Atlas ERP.",
+    pricingDesde: "Modelo previsto",
+    pricingDesc: "Aún sin precio público. Modelo previsto: SaaS por comercio o sucursal, comisión por transacción, white-label para marcas y add-on premium para Atlas POS / Atlas ERP.",
+    novedad: {
+      titulo: "Dónde está hoy",
+      texto:
+        "El núcleo funciona en desarrollo: wallet, ventas, cashback, redención y ledger con hashes encadenados. Aún no está desplegado ni abierto a comercios; autenticación, campañas y anclaje en cadena siguen en la hoja de ruta.",
+      estado: "En desarrollo",
+    },
     repoUrl: "https://github.com/Ecamposg95/open-cashback",
     colorAccent: "#8b5cf6",
     colorAccent2: "#22d3ee",

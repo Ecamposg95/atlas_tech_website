@@ -61,12 +61,13 @@ export const groupTitles: Record<Capability["group"], string> = {
 
 export const capabilities: Capability[] = [
   { group: "hoy", status: "MVP", name: "Memoria por organización", text: "Tus documentos y conocimiento, consultables por los agentes y aislados por empresa." },
-  { group: "hoy", status: "MVP", name: "Grafo de entidades", text: "Clientes, proyectos, personas y decisiones conectados, no dispersos en carpetas." },
-  { group: "hoy", status: "MVP", name: "CRM, OKRs, KPIs y decisiones", text: "El tablero operativo de la empresa en un solo lugar." },
+  { group: "hoy", status: "MVP", name: "Grafo de conocimiento", text: "Las notas de la organización sobre clientes, proyectos, personas y decisiones, enlazadas entre sí y navegables." },
+  { group: "hoy", status: "MVP", name: "Proyectos, cartera y decisiones", text: "Proyectos con hitos y tareas, cartera y cobranza, rutinas con evidencia y bitácora de decisiones en un solo lugar." },
   { group: "hoy", status: "MVP", name: "Motor de políticas con auditoría", text: "Quién puede hacer qué, por rol y por acción, con registro de cada cambio." },
   { group: "hoy", status: "MVP", name: "Agente que propone, persona que confirma", text: "El agente prepara la acción; nada se escribe sin tu aprobación." },
+  { group: "hoy", status: "MVP", name: "Torre de infraestructura", text: "Servidores, respaldos, seguridad y alertas con severidad, vigilados desde la misma plataforma." },
   { group: "construccion", status: "En desarrollo", name: "Flujos agénticos con aprobación", text: "Procesos de varios pasos que el agente ejecuta y tú autorizas en los puntos de control." },
-  { group: "construccion", status: "En desarrollo", name: "Equipo de agentes especializados", text: "Agentes por función, coordinados por Cortex como orquestador." },
+  { group: "construccion", status: "En desarrollo", name: "Agentes por rol y consejo", text: "El mismo agente con rol directivo y permisos acotados, y una sesión de consejo que deja acta y puede registrarse como decisión." },
   { group: "vision", status: "Concepto", name: "Integraciones con ERPs de terceros", text: "Operar sobre los sistemas que tu empresa ya usa, sin obligarte a cambiarlos." },
   { group: "vision", status: "Concepto", name: "Aprendizaje de decisiones", text: "Que cada caso cerrado se convierta en memoria reutilizable." },
   { group: "vision", status: "Concepto", name: "Operación autónoma dentro de política", text: "Ejecución sin aprobación caso por caso, dentro de límites definidos por personas." },
@@ -92,17 +93,18 @@ export const mvpLater =
 
 export const agentsTitle = "El equipo de agentes que estamos construyendo";
 export const agentsNote =
-  "Hoy Cortex opera con un agente dentro de la plataforma. Este es el equipo por función que estamos diseñando sobre él.";
+  "Hoy Cortex opera con un agente que pide confirmación antes de escribir. Sobre él estamos probando roles directivos y consejeros de solo lectura: cada uno ve un subconjunto de herramientas y tiene un tope de lo que puede hacer.";
 
+// Roles definidos en el repo atlas-cortex (app/agents/personas.py) al 30.11.2026.
 export const agents: { name: string; role: string; status: Status }[] = [
-  { name: "CFO", role: "Flujo de caja, cobranza y cierre.", status: "En desarrollo" },
-  { name: "Ventas", role: "Pipeline, seguimiento y cotizaciones.", status: "En desarrollo" },
-  { name: "Compras", role: "Proveedores, órdenes y reabasto.", status: "En desarrollo" },
-  { name: "Operaciones", role: "Procesos, inventario y cumplimiento de entregas.", status: "En desarrollo" },
-  { name: "Customer Success", role: "Retención, renovaciones y atención.", status: "En desarrollo" },
-  { name: "Cumplimiento", role: "Políticas, auditoría y evidencia.", status: "En desarrollo" },
-  { name: "Project Manager", role: "Planes, responsables y fechas.", status: "En desarrollo" },
-  { name: "Analista de datos", role: "KPIs, hallazgos y reportes.", status: "En desarrollo" },
+  { name: "CEO", role: "Prioridades, decisiones y seguimiento de la organización.", status: "En desarrollo" },
+  { name: "CFO", role: "Cartera, cobranza y finanzas.", status: "En desarrollo" },
+  { name: "COO", role: "Proyectos, hitos, tareas y rutinas.", status: "En desarrollo" },
+  { name: "CMO", role: "Clientes, prospectos y actividad comercial.", status: "En desarrollo" },
+  { name: "CTO", role: "Infraestructura, alertas y repositorios.", status: "En desarrollo" },
+  { name: "Consejero de estrategia", role: "Opina con lecturas reales; no ejecuta.", status: "En desarrollo" },
+  { name: "Consejero de finanzas y riesgo", role: "Opina con lecturas reales; no ejecuta.", status: "En desarrollo" },
+  { name: "Consejero de tecnología y operación", role: "Opina con lecturas reales; no ejecuta.", status: "En desarrollo" },
 ];
 
 export const autonomyLevels: { name: string; text: string; status: Status; current: boolean }[] = [

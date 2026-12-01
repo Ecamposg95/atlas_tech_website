@@ -47,15 +47,19 @@ const SolutionsBlock: React.FC<{ full?: boolean }> = ({ full }) => (
             </li>
           ))}
         </ol>
-        <div className="duo">
-          <div>
-            <h3>Casos frecuentes</h3>
-            <ul className="plain-list">
-              {s.cases.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </div>
+        <h3 className="cases__title">Lo que hemos construido</h3>
+        <ul className="cases" data-testid="solutions-cases">
+          {s.cases.map((c) => (
+            <li className="cases__item" key={c.sector}>
+              <div className="cases__head">
+                <span className="cases__sector">{c.sector}</span>
+                <StatusTag status={c.status} />
+              </div>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="duo duo--single">
           <div>
             <h3>Modelos de trabajo</h3>
             <ul className="plain-list">

@@ -112,7 +112,7 @@ const CortexPage: React.FC = () => (
           <p className="lead agents__note">{c.agentsNote}</p>
           <p className="agents__line">{c.orchestratorLine}</p>
           <div className="agents__orbit">
-            <AgentOrbit agents={c.agents.map((a) => a.name)} />
+            <AgentOrbit agents={[...c.agents.slice(0, 5).map((a) => a.name), "Consejo"]} />
           </div>
         </div>
         <ul className="agents">

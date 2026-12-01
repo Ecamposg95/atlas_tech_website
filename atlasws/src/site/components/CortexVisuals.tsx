@@ -55,11 +55,11 @@ const NODES: GNode[] = [
 
 // Los predicados son los que Cortex escribe en las notas del vault.
 const EDGES: { a: string; b: string; pred?: string; live?: boolean }[] = [
-  { a: "p1", b: "c1", pred: "client", live: true },
+  { a: "p1", b: "c1", pred: "client_contact", live: true },
   { a: "p1", b: "pe1", pred: "led_by", live: true },
   { a: "p1", b: "pe2", pred: "team_member" },
-  { a: "p1", b: "d1", pred: "part_of", live: true },
-  { a: "p1", b: "s1" },
+  { a: "p1", b: "d1", live: true },
+  { a: "p1", b: "s1", pred: "supplier" },
   { a: "d1", b: "pe2", pred: "decision_maker" },
   { a: "c1", b: "p2" },
   { a: "c1", b: "n1" },
