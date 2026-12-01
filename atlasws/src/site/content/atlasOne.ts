@@ -35,26 +35,30 @@ export const yearFigures: { value: string; label: string }[] = [
 ];
 export const yearFiguresNote = "Fuente: datos de operación de Atlas ONE. Periodo: 2026.";
 
+// Estados según el registro de módulos del repo atlas-one (auditoría del 24.11.2026).
 export const modules: { name: string; text: string; status: Status }[] = [
-  { name: "Punto de venta y caja", text: "Cobro rápido, apertura y cierre, arqueo y cortes por turno.", status: "Validado" },
-  { name: "Inventario y catálogo", text: "Existencias, kardex, variantes, etiquetas y lectura por cámara.", status: "Validado" },
-  { name: "Clientes y CRM", text: "Historial, recurrencia, cotizaciones y estado de cuenta.", status: "Validado" },
-  { name: "Restaurante, café y bar", text: "Mesas, comandas, cocina, recetas con costeo y control de botellas.", status: "Validado" },
-  { name: "Citas y servicios", text: "Agenda, comisiones y membresías para barberías, estética y consultorios.", status: "Validado" },
-  { name: "Multi-sucursal", text: "Varias sucursales, roles y permisos desde una sola cuenta.", status: "Validado" },
+  { name: "Punto de venta y caja", text: "Cobro rápido, cotizaciones y pedidos, devoluciones con autorización, vales de tienda y corte de caja.", status: "Validado" },
+  { name: "Inventario y catálogo", text: "Variantes de talla y color, precio por sucursal, conteo, carga de mercancía, etiquetas y consulta con el teléfono.", status: "Validado" },
+  { name: "Clientes y cobranza", text: "Ficha completa de cada cliente, seguimiento, estado de cuenta y portal de cliente.", status: "Validado" },
+  { name: "Compras, gastos y logística", text: "Compras, gastos y traspasos entre sucursales con cajas y contenedores.", status: "Validado" },
+  { name: "Multi-sucursal y reportes", text: "Varias sucursales, roles y permisos desde una sola cuenta, con reportes y valor de la tienda.", status: "Validado" },
+  { name: "Tienda en línea", text: "Tu catálogo publicado con fotos, sincronizado con las existencias de la tienda.", status: "MVP" },
+  { name: "Restaurante, café y bar", text: "Mesas, comandas, cocina, recetas con costeo y control de botellas.", status: "MVP" },
+  { name: "Citas y servicios", text: "Agenda, comisiones y membresías para barberías, estética y consultorios.", status: "En desarrollo" },
+  { name: "Facturación electrónica", text: "Hoy cada venta desglosa IVA y lleva claves SAT por producto; el timbrado de CFDI está en construcción.", status: "En desarrollo" },
   { name: "Atlas ONE AI", text: "Copilotos y predicciones sobre tu operación: qué comprar, quién dejó de venir, dónde se pierde margen.", status: "En desarrollo" },
 ];
 
 // Atlas Core: el núcleo de Atlas ONE (en los repos, Atlas BOS). Cada otro software de
-// Atlas es un módulo que se activa sobre él. Estados según los repos al 25.11.2026.
+// Atlas es un módulo que se activa sobre él. Estados según los repos al 30.11.2026.
 export const core = {
   label: "Atlas Core",
   title: "Un núcleo. Cada software, un módulo.",
   text: "Atlas ONE se construye sobre Atlas Core: el núcleo API-first que comparten todos nuestros sistemas, con usuarios y roles, productos, inventario, ventas, caja y la estructura de datos. Encima se activan módulos y presets por giro, y sobre la misma base construimos las implementaciones a la medida de Atlas Solutions.",
   modules: [
-    { name: "Atlas Financials", text: "Finanzas y contabilidad sin saber contabilidad: registras en tu lenguaje y por debajo corre la partida doble.", status: "MVP" },
-    { name: "Atlas Booking", text: "Reservas y agenda: eliges profesional, ves disponibilidad real y confirmas la cita.", status: "MVP" },
-    { name: "Print Agent", text: "Impresión de tickets y etiquetas desde la caja, en producción en Atlas ONE.", status: "Validado" },
+    { name: "Atlas Financials", text: "Finanzas y contabilidad sin saber contabilidad: registras en tu lenguaje y por debajo corre la partida doble. En piloto con un primer cliente.", status: "MVP" },
+    { name: "Print Agent", text: "Impresión de tickets y etiquetas desde la caja. En producción en Atlas ONE.", status: "Validado" },
+    { name: "Atlas Booking", text: "Reservas en línea: eliges profesional, ves disponibilidad real y confirmas la cita.", status: "Concepto" },
   ] as { name: string; text: string; status: Status }[],
 };
 

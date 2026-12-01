@@ -209,7 +209,7 @@ const HarvesttDetailPage: React.FC = () => {
                 <div style={{ maxWidth: 720, marginBottom: 64 }}>
                   {eyebrow("Reconocimiento internacional")}
                   <h2 style={{ fontSize: "clamp(2rem, 4.5vw, 3.6rem)", lineHeight: 1.0, letterSpacing: "-0.01em", color: "#fff", margin: "0 0 18px" }}>
-                    Premiado en<br />tres continentes
+                    Premiado en<br />tres países
                   </h2>
                   <p style={{ fontSize: 16, color: "rgba(240,240,250,.6)", fontWeight: 300, lineHeight: 1.6, margin: 0, maxWidth: 540 }}>
                     De Polonia a Canadá y Rumania — reconocido por jurados internacionales de innovación y agrotecnología.

@@ -17,7 +17,7 @@ const PortfolioPage: React.FC = () => (
       <div className="wrap">
         <h1>Portafolio</h1>
         <p className="lead">
-          Proyectos que hemos construido además de Cortex y Atlas ONE: inteligencia ciberfísica, gobierno digital y
+          Proyectos propios además de Cortex y Atlas ONE: inteligencia ciberfísica, gobierno digital y
           lealtad programable. Las implementaciones a la medida para empresas son Atlas Solutions, al final de esta
           página. Cada proyecto dice en qué etapa está.
         </p>
@@ -30,7 +30,7 @@ const PortfolioPage: React.FC = () => (
           <div className="portfolio__meta mono">
             <span>{p.categoria}</span>
             <span>{p.año}</span>
-            <span className="portfolio__state">{p.estado}</span>
+            <span className="portfolio__state" data-testid="portfolio-state">{p.estado}</span>
           </div>
           <div className="portfolio__body">
             <h2>
