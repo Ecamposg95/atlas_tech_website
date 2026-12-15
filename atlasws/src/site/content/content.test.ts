@@ -92,6 +92,7 @@ test("visión: el moonshot es investigación y la hoja de ruta, escenarios", () 
 test("Atlas Core: núcleo de Atlas ONE con módulos y su estado", () => {
   expect(atlasOne.core.modules.map((m) => [m.name, m.status])).toEqual([
     ["Atlas Financials", "MVP"],
+    ["Atlas ONE WMS", "MVP"],
     ["Print Agent", "Validado"],
     ["Atlas Booking", "Concepto"],
   ]);

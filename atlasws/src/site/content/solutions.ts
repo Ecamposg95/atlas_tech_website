@@ -31,7 +31,7 @@ export const method: { n: string; name: string; text: string }[] = [
   { n: "05", name: "Revisión continua", text: "Comparamos contra la línea base y documentamos los hallazgos." },
 ];
 
-// Casos reales, sin nombrar al cliente. Estados según los repos de cada proyecto al 30.11.2026.
+// Casos reales, sin nombrar al cliente. Estados según los repos de cada proyecto al 14.12.2026.
 export const cases: { sector: string; text: string; status: Status }[] = [
   {
     sector: "Automatización industrial",
