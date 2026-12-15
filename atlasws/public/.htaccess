@@ -28,6 +28,7 @@ Options -Indexes
   RewriteRule ^service-details/?$ /cortex [R=301,L]
   RewriteRule ^proyectos/?$ /portafolio [R=301,L]
   RewriteRule ^proyectos/atlas-one/?$ /atlas-one [R=301,L]
+  RewriteRule ^proyectos/sigma/?$ /proyectos/civia [R=301,L]
 
   # --- Páginas por ruta, sin salto extra ---
   # El build genera un archivo por ruta (cortex.html, proyectos/harvestt.html…),

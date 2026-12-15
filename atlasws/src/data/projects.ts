@@ -21,13 +21,13 @@ export interface Award {
   note?: string;            // Distinción adicional
 }
 
-// Módulo de una suite GovTech (usado por SIGMA)
-export interface SigmaModule {
+// Módulo de una suite modular (usado por CIVIA), con su estado real.
+export interface SuiteModule {
   code: string;             // "01"
-  key: string;              // "tramites"
-  name: string;             // "SIGMA Trámites"
+  key: string;              // "atencion"
+  name: string;             // "CIVIA Atención"
   desc: string;             // descripción corta
-  future?: boolean;         // módulo a futuro (ej. IA Pública)
+  status: "Validado" | "MVP" | "En desarrollo" | "Concepto" | "Investigación";
 }
 
 export interface Project {
@@ -57,9 +57,9 @@ export interface Project {
   creators?: string[];
   institution?: string;
   awards?: Award[];
-  // Campos opcionales para productos GovTech / suite modular (ej. SIGMA)
-  division?: string;        // división de Atlas que lo opera (ej. "Atlas GovTech")
-  modules?: SigmaModule[];  // suite modular
+  // Campos opcionales para suites modulares (ej. CIVIA)
+  division?: string;
+  modules?: SuiteModule[];  // suite modular
 }
 
 export const projects: Project[] = [
@@ -141,64 +141,61 @@ export const projects: Project[] = [
     colorAccent2: "#34D399",
     imagenCard: "/images/projects/harvestt/harvestt-product.jpg",
   },
+  // CIVIA sustituye a la ficha de SIGMA (nombre anterior, sin código). Contenido según el
+  // repo civIA (v0.3, último cambio 09.07.2026): MVP de CIVIA Agua con datos de ejemplo.
   {
-    slug: "sigma",
-    titulo: "SIGMA",
-    subtitulo: "Sistema Integral de Gestión y Modernización Administrativa",
-    tagline: "Gobierno digital, operación inteligente",
+    slug: "civia",
+    titulo: "CIVIA",
+    subtitulo: "Plataforma GovTech para organismos operadores de agua",
+    tagline: "Recibe, turna, atiende, documenta, mide y mejora",
     categoria: "GovTech / Sector Público",
-    estado: "Concepto",
+    estado: "MVP",
     novedad: {
       titulo: "Dónde está hoy",
       texto:
-        "La suite está definida a nivel de producto: los módulos de esta ficha describen el diseño, no software disponible. El primer módulo que llevamos a código atiende a organismos operadores de agua y funciona como demostración con datos de ejemplo.",
+        "CIVIA Agua funciona de punta a punta como demostración con datos de ejemplo: del reporte ciudadano a la orden de trabajo cerrada. Todavía no opera en un organismo. La línea para gobiernos municipales está en concepto.",
       estado: "MVP",
     },
     año: "2026",
-    division: "Atlas GovTech",
     descripcion:
-      "SIGMA es una plataforma GovTech modular, escalable y profesional para modernizar la gestión administrativa pública. Digitaliza trámites, expedientes, procesos internos, dictámenes, pagos, atención ciudadana y tableros ejecutivos en una sola arquitectura institucional, trazable y medible. Es el producto central de Atlas GovTech, la división de Atlas Tech dedicada a gobiernos, municipios, dependencias y organismos públicos. SIGMA convierte la operación pública en una plataforma digital: del trámite al dato, y del dato a la decisión.",
+      "CIVIA es una suite GovTech modular para la operación de entes públicos. Su primera línea, CIVIA Agua, atiende a organismos operadores de agua, alcantarillado y saneamiento: convierte cada reporte ciudadano en una orden de trabajo trazable, medible y auditable. Hoy es un MVP que funciona como demostración con datos de ejemplo.",
     features: [
-      "Trámites ciudadanos de inicio a resolución con folio único",
-      "Expediente electrónico institucional con trazabilidad total",
-      "Ventanilla digital para atención ciudadana 24/7",
-      "Flujos internos, turnos y dictámenes entre áreas",
-      "Pagos de derechos y conciliación integrados",
-      "Inspecciones de campo con evidencia y georreferencia",
-      "Tableros ejecutivos y BI de gobierno en tiempo real",
-      "Interoperabilidad por APIs con sistemas existentes",
-      "Bitácoras y evidencia para transparencia y contraloría",
-      "Arquitectura modular con roles, permisos y despliegue gradual",
+      "Reporte ciudadano con folio y seguimiento en línea, sin crear cuenta",
+      "Solicitudes y quejas con área responsable, estatus e historial",
+      "Órdenes de trabajo con cuadrilla, evidencia de antes y después y cierre",
+      "Oficialía de partes con turnado y control de vencimientos",
+      "Reparto de agua en pipas con rutas y volumen entregado",
+      "Calidad del agua por punto de muestreo, con semáforo",
+      "Inspecciones de campo en tablero, con inspector y dictamen",
+      "Tablero ejecutivo, mapa operativo e informe en PDF",
+      "Varios organismos en una sola plataforma, cada uno con su marca, roles y folios",
     ],
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "APIs", "Cloud seguro"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "React", "TypeScript", "Tailwind CSS"],
     industrias: [
-      "Municipios",
-      "Gobiernos estatales",
-      "Dependencias federales",
-      "Organismos descentralizados",
-      "Catastro",
-      "Obras públicas",
-      "Mejora regulatoria",
-      "Atención ciudadana",
-      "Transparencia",
-      "Finanzas públicas",
+      "Organismos operadores de agua",
+      "Alcantarillado y saneamiento",
+      "Atención a usuarios",
+      "Operación hidráulica",
+      "Contraloría y transparencia",
+      "Gobiernos municipales (en concepto)",
     ],
     modules: [
-      { code: "01", key: "tramites",        name: "SIGMA Trámites",          desc: "Trámites ciudadanos de inicio a resolución: folio único, requisitos, etapas, prevenciones y resoluciones." },
-      { code: "02", key: "expedientes",     name: "SIGMA Expedientes",       desc: "Expediente electrónico por ciudadano, empresa, predio o proceso, con historial, versiones y metadatos." },
-      { code: "03", key: "ventanilla",      name: "SIGMA Ventanilla Digital", desc: "Portal ciudadano para iniciar, consultar y dar seguimiento a solicitudes en línea." },
-      { code: "04", key: "gestion",         name: "SIGMA Gestión Interna",   desc: "Solicitudes internas, oficios, turnos, autorizaciones y flujos entre áreas con semáforos." },
-      { code: "05", key: "dictamen",        name: "SIGMA Dictamen",          desc: "Motor de revisión, prevención, aprobación o rechazo con reglas de negocio y plantillas." },
-      { code: "06", key: "pagos",           name: "SIGMA Pagos",             desc: "Referencias, pago de derechos, validación, comprobantes y conciliación bancaria." },
-      { code: "07", key: "archivo",         name: "SIGMA Archivo y Documentos", desc: "Gestión documental pública: clasificación, resguardo, plantillas, oficios y resoluciones." },
-      { code: "08", key: "inspecciones",    name: "SIGMA Inspecciones",      desc: "Módulo móvil de campo: agenda, evidencia fotográfica, georreferencia, actas y firma digital." },
-      { code: "09", key: "atencion",        name: "SIGMA Atención Ciudadana", desc: "Peticiones, quejas y solicitudes con asignación, seguimiento, tiempos y encuestas." },
-      { code: "10", key: "bi",              name: "SIGMA BI Gobierno",       desc: "Tableros ejecutivos: KPIs por área, tiempos, cuellos de botella, cargas y productividad." },
-      { code: "11", key: "interoperabilidad", name: "SIGMA Interoperabilidad", desc: "APIs, webhooks y conectores con padrones, pagos, identidad, firma electrónica y legacy." },
-      { code: "12", key: "ia",              name: "SIGMA IA Pública",        desc: "Asistente para servidores públicos, clasificación automática, búsqueda semántica y resúmenes.", future: true },
+      { code: "01", key: "core", name: "CIVIA Core", desc: "Organismos, áreas, usuarios, roles, folios, catálogos, auditoría y marca por organismo.", status: "MVP" },
+      { code: "02", key: "atencion", name: "CIVIA Atención", desc: "Solicitudes y quejas: folio, domicilio, categoría, canal, evidencia, área responsable, historial y satisfacción.", status: "MVP" },
+      { code: "03", key: "operacion", name: "CIVIA Operación", desc: "Órdenes de trabajo desde una solicitud: cuadrilla, prioridad, agenda, evidencia, materiales y cierre.", status: "MVP" },
+      { code: "04", key: "portal", name: "CIVIA Portal Ciudadano", desc: "Micrositio público: la persona levanta su reporte, recibe folio y sigue el avance en una línea de tiempo.", status: "MVP" },
+      { code: "05", key: "padron", name: "CIVIA Padrón", desc: "Padrón básico de usuarios y cuentas de servicio, pensado para integrarse con el sistema comercial.", status: "MVP" },
+      { code: "06", key: "oficialia", name: "CIVIA Oficialía", desc: "Oficialía de partes: documentos recibidos, turnado, plazos y control de vencimientos.", status: "MVP" },
+      { code: "07", key: "pipas", name: "CIVIA Pipas", desc: "Reparto de agua en carro cisterna: rutas, volumen entregado, estatus y mapa.", status: "MVP" },
+      { code: "08", key: "calidad", name: "CIVIA Calidad", desc: "Puntos de muestreo y muestras de cloro residual, pH y turbiedad, con semáforo y mapa por zona.", status: "MVP" },
+      { code: "09", key: "inspecciones", name: "CIVIA Inspecciones", desc: "Órdenes de inspección en tablero, con asignación de inspector y dictamen.", status: "MVP" },
+      { code: "10", key: "intelligence", name: "CIVIA Intelligence", desc: "Tablero ejecutivo con indicadores y gráficas por categoría, área y estatus.", status: "MVP" },
+      { code: "11", key: "geo", name: "CIVIA Geo", desc: "Mapa operativo con reportes georreferenciados y filtros por categoría y estatus.", status: "MVP" },
+      { code: "12", key: "reportes", name: "CIVIA Reportes", desc: "Comparativos por periodo, tendencias e informe en PDF con la marca del organismo.", status: "MVP" },
+      { code: "13", key: "municipal", name: "CIVIA Municipal", desc: "Atención ciudadana, trámites, expedientes, transparencia y obras para gobiernos municipales.", status: "Concepto" },
     ],
     pricingDesde: "A medida",
-    pricingDesc: "Implementación por módulos con despliegue gradual. Diagnóstico, configuración, capacitación y evolución según la institución.",
+    pricingDesc: "Aún sin precio público. Empezamos con un diagnóstico del organismo y una demostración configurada con su estructura.",
     colorAccent: "#2e6fb0",
     colorAccent2: "#5b9bd5",
     imagenCard: "/images/projects/sigma-card.jpg",

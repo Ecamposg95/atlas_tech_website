@@ -15,7 +15,7 @@ import ErrorPage from "../ErrorPage/ErrorPage";
 
 // Detalles del portafolio (conservan su estética propia)
 import HarvesttDetailPage from "../ProjectsPage/HarvesttDetailPage";
-import SigmaDetailPage from "../ProjectsPage/SigmaDetailPage";
+import CiviaDetailPage from "../ProjectsPage/CiviaDetailPage";
 import OpenCashbackDetailPage from "../ProjectsPage/OpenCashbackDetailPage";
 
 // Direcciones anteriores → nuevas. Las mismas reglas viven como 301 en public/.htaccess.
@@ -27,6 +27,7 @@ const REDIRECTS: [string, string][] = [
   ["/service-details", "/cortex"],
   ["/proyectos", "/portafolio"],
   ["/proyectos/atlas-one", "/atlas-one"],
+  ["/proyectos/sigma", "/proyectos/civia"],
 ];
 
 export const AppRoutes: React.FC = () => (
@@ -40,7 +41,7 @@ export const AppRoutes: React.FC = () => (
     <Route path="/contacto" element={<ContactoPage />} />
 
     <Route path="/proyectos/harvestt" element={<HarvesttDetailPage />} />
-    <Route path="/proyectos/sigma" element={<SigmaDetailPage />} />
+    <Route path="/proyectos/civia" element={<CiviaDetailPage />} />
     <Route path="/proyectos/open-cashback" element={<OpenCashbackDetailPage />} />
 
     {REDIRECTS.map(([from, to]) => (

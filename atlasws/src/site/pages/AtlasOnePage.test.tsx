@@ -58,7 +58,7 @@ test("no enlaza el repositorio de código", () => {
 });
 
 test("Atlas ONE ya no es un proyecto del portafolio", () => {
-  expect(projects.map((p) => p.slug)).toEqual(["harvestt", "sigma", "open-cashback"]);
+  expect(projects.map((p) => p.slug)).toEqual(["harvestt", "civia", "open-cashback"]);
 });
 
 test("demo jugable: armar el carrito, cobrar y ver moverse el tablero", () => {

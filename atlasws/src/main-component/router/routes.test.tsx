@@ -45,7 +45,7 @@ test.each(["/proyectos/loquesea", "/no-existe", "/404"])("%s muestra error con s
   expect(screen.getByRole("link", { name: /volver al inicio/i })).toHaveAttribute("href", "/");
 });
 
-test.each(["/proyectos/sigma", "/proyectos/harvestt", "/proyectos/open-cashback"])(
+test.each(["/proyectos/civia", "/proyectos/harvestt", "/proyectos/open-cashback"])(
   "%s usa la navegación y el pie nuevos",
   (p) => {
     at(p);
@@ -65,6 +65,7 @@ describe(".htaccess", () => {
     ["service-details", "/cortex"],
     ["proyectos", "/portafolio"],
     ["proyectos/atlas-one", "/atlas-one"],
+    ["proyectos/sigma", "/proyectos/civia"],
   ];
 
   test.each(rules)("redirige /%s con 301 a %s (tolera barra final)", (from, to) => {
@@ -79,6 +80,14 @@ describe(".htaccess", () => {
   });
 
   test("no redirige los detalles vivos del portafolio", () => {
-    expect(ht).not.toMatch(/RewriteRule \^proyectos\/(harvestt|sigma|open-cashback)/);
+    expect(ht).not.toMatch(/RewriteRule \^proyectos\/(harvestt|civia|open-cashback)/);
   });
+});
+
+test("CIVIA: ficha con estado, módulos con etiqueta y sin rastro de SIGMA", () => {
+  at("/proyectos/civia");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("CIVIA");
+  expect(screen.getByTestId("civia-modules").querySelectorAll("article")).toHaveLength(13);
+  expect(screen.getByTestId("civia-modules").querySelectorAll(".cv-tag--concepto")).toHaveLength(1);
+  expect(document.body.textContent).not.toMatch(/SIGMA|Atlas GovTech/);
 });
