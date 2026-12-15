@@ -91,8 +91,8 @@
     },
     {
       "path": "/portafolio",
-      "title": "Portafolio — Harvestt, SIGMA y Open Cashback",
-      "description": "Proyectos que hemos construido además de Cortex y Atlas ONE: agrotecnología premiada, gobierno digital y lealtad programable. Cada uno con su etapa real.",
+      "title": "Portafolio — Harvestt, CIVIA y Open Cashback",
+      "description": "Proyectos propios además de Cortex y Atlas ONE: agrotecnología premiada, gobierno digital y lealtad programable. Cada uno con su etapa real.",
       "type": "website",
       "image": "/images/og-atlas.png",
       "jsonld": []
@@ -143,23 +143,23 @@
       ]
     },
     {
-      "path": "/proyectos/sigma",
-      "title": "SIGMA — plataforma GovTech de modernización administrativa",
-      "description": "Sistema Integral de Gestión y Modernización Administrativa: plataforma GovTech modular para digitalizar trámites, expedientes, dictámenes, pagos y tableros ejecutivos del sector público.",
+      "path": "/proyectos/civia",
+      "title": "CIVIA — plataforma GovTech para organismos operadores de agua",
+      "description": "CIVIA Agua convierte cada reporte ciudadano en una orden de trabajo trazable: atención, operación, pipas, calidad del agua, inspecciones y tablero ejecutivo. MVP en demostración.",
       "type": "website",
-      "image": "/images/projects/harvestt/mars-domes-branded.png",
-      "keywords": "SIGMA, GovTech, gobierno digital, modernización administrativa, trámites, sector público, Atlas GovTech",
+      "image": "/images/og-atlas.png",
+      "keywords": "CIVIA, GovTech, organismos operadores de agua, atención ciudadana, órdenes de trabajo, gobierno digital, Atlas Tech",
       "jsonld": [
         {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          "name": "SIGMA",
+          "name": "CIVIA",
           "applicationCategory": "GovernmentApplication",
           "operatingSystem": "Web",
-          "description": "Plataforma GovTech modular para modernizar la gestión administrativa pública.",
+          "description": "Plataforma GovTech para la atención y la operación de organismos operadores de agua.",
           "brand": {
             "@type": "Brand",
-            "name": "Atlas GovTech"
+            "name": "Atlas Tech"
           }
         }
       ]

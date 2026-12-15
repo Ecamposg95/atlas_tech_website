@@ -9,7 +9,7 @@ test("rutas nuevas presentes y viejas fuera", () => {
   ["/about", "/service", "/proyectos", "/proyectos/atlas-one", "/contact"].forEach((p) =>
     expect(paths).not.toContain(p)
   );
-  ["/proyectos/harvestt", "/proyectos/sigma", "/proyectos/open-cashback"].forEach((p) => expect(paths).toContain(p));
+  ["/proyectos/harvestt", "/proyectos/civia", "/proyectos/open-cashback"].forEach((p) => expect(paths).toContain(p));
 });
 
 test("el posicionamiento viejo no aparece en rutas compartidas", () => {

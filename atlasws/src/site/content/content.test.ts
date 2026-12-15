@@ -92,6 +92,7 @@ test("visión: el moonshot es investigación y la hoja de ruta, escenarios", () 
 test("Atlas Core: núcleo de Atlas ONE con módulos y su estado", () => {
   expect(atlasOne.core.modules.map((m) => [m.name, m.status])).toEqual([
     ["Atlas Financials", "MVP"],
+    ["Atlas ONE WMS", "MVP"],
     ["Print Agent", "Validado"],
     ["Atlas Booking", "Concepto"],
   ]);
@@ -118,5 +119,6 @@ test("portafolio y Solutions: solo etiquetas de estado de la marca", () => {
   const valid = ["Validado", "MVP", "En desarrollo", "Concepto", "Investigación"];
   projects.forEach((p: { estado: string }) => expect(valid).toContain(p.estado));
   cases.forEach((c: { status: string }) => expect(valid).toContain(c.status));
-  expect(projects.find((p: { slug: string }) => p.slug === "sigma").estado).toBe("Concepto");
+  expect(projects.find((p: { slug: string }) => p.slug === "civia").estado).toBe("MVP");
+  expect(projects.some((p: { slug: string }) => p.slug === "sigma")).toBe(false);
 });

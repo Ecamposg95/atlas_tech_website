@@ -90,7 +90,7 @@ test("clientes: los nueve logos publicados", () => {
 test("portafolio enlaza a las tres páginas existentes y no a Atlas ONE", () => {
   renderHome();
   const s = screen.getByTestId("sec-portafolio");
-  ["harvestt", "sigma", "open-cashback"].forEach((sl) =>
+  ["harvestt", "civia", "open-cashback"].forEach((sl) =>
     expect(s.querySelector(`a[href="/proyectos/${sl}"]`)).not.toBeNull()
   );
   expect(s.querySelector('a[href*="atlas-one"]')).toBeNull();
