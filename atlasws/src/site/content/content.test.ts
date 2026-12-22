@@ -91,11 +91,33 @@ test("visión: el moonshot es investigación y la hoja de ruta, escenarios", () 
 
 test("Atlas Core: núcleo de Atlas ONE con módulos y su estado", () => {
   expect(atlasOne.core.modules.map((m) => [m.name, m.status])).toEqual([
-    ["Atlas Financials", "MVP"],
+    ["Atlas ONE POS", "MVP"],
     ["Atlas ONE WMS", "MVP"],
+    ["Atlas ONE CRM", "MVP"],
+    ["Atlas ONE People", "MVP"],
+    ["Atlas Financials", "MVP"],
     ["Print Agent", "Validado"],
     ["Atlas Booking", "Concepto"],
   ]);
+});
+
+test("suite: cada aplicación con captura existe en el núcleo y su imagen está publicada", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const names = atlasOne.core.modules.map((m) => m.name);
+  expect(atlasOne.suite.apps).toHaveLength(3);
+  atlasOne.suite.apps.forEach((a) => {
+    expect(names).toContain(a.name);
+    expect(a.alt.length).toBeGreaterThan(40);
+    expect(fs.existsSync(path.join(__dirname, "../../../public", a.image))).toBe(true);
+  });
+  expect(atlasOne.suite.note).toMatch(/datos de ejemplo/);
+});
+
+test("Cortex sobre Atlas ONE: se presenta en desarrollo y con confirmación humana", () => {
+  const cap = cortex.capabilities.find((c) => c.name === "Órdenes a Atlas ONE");
+  expect(cap?.status).toBe("En desarrollo");
+  expect(cap?.text).toMatch(/persona la confirma/);
 });
 
 test("Atlas ONE: 11 giros, precio y stack real", () => {

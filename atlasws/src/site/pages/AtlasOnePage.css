@@ -25,3 +25,6 @@
 /* Dos demos animadas lado a lado. */
 .noir .one-screens { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(18px, 2.4vw, 32px); align-items: start; }
 @media (max-width: 960px) { .noir .one-screens { grid-template-columns: 1fr; } }
+
+.noir .one-enter { align-self: center; padding: 10px 4px; color: var(--muted); font-size: 0.95rem; }
+.noir .one-enter:hover { color: var(--ink); }

@@ -67,6 +67,7 @@ export const capabilities: Capability[] = [
   { group: "hoy", status: "MVP", name: "Agente que propone, persona que confirma", text: "El agente prepara la acción; nada se escribe sin tu aprobación. Responde en vivo, lee archivos PDF e imágenes y recuerda entre conversaciones lo que le confirmas." },
   { group: "hoy", status: "MVP", name: "Torre de infraestructura", text: "Servidores, respaldos, seguridad y alertas con severidad y su hoja de respuesta, vigilados desde la misma plataforma." },
   { group: "construccion", status: "En desarrollo", name: "Flujos agénticos con aprobación", text: "Procesos de varios pasos que el agente ejecuta y tú autorizas en los puntos de control." },
+  { group: "construccion", status: "En desarrollo", name: "Órdenes a Atlas ONE", text: "El agente consulta las sucursales y los usuarios de tu Atlas ONE y prepara el alta de una sucursal con vista previa; se crea solo cuando una persona la confirma." },
   { group: "construccion", status: "En desarrollo", name: "Agentes por rol y consejo", text: "El mismo agente con rol directivo y permisos acotados, y una sesión de consejo que deja acta y puede registrarse como decisión." },
   { group: "vision", status: "Concepto", name: "Integraciones con ERPs de terceros", text: "Operar sobre los sistemas que tu empresa ya usa, sin obligarte a cambiarlos." },
   { group: "vision", status: "Concepto", name: "Aprendizaje de decisiones", text: "Que cada caso cerrado se convierta en memoria reutilizable." },
@@ -95,11 +96,11 @@ export const agentsTitle = "El equipo de agentes que estamos construyendo";
 export const agentsNote =
   "Hoy Cortex opera con un agente que pide confirmación antes de escribir. Sobre él estamos probando roles directivos y consejeros de solo lectura: cada uno ve un subconjunto de herramientas y tiene un tope de lo que puede hacer.";
 
-// Roles definidos en el repo atlas-cortex (app/agents/personas.py) al 14.12.2026.
+// Roles definidos en el repo atlas-cortex (app/agents/personas.py) al 22.12.2026.
 export const agents: { name: string; role: string; status: Status }[] = [
   { name: "CEO", role: "Prioridades, decisiones y seguimiento de la organización.", status: "En desarrollo" },
   { name: "CFO", role: "Cartera, cobranza y lectura de los reportes de Atlas Financials.", status: "En desarrollo" },
-  { name: "COO", role: "Proyectos, hitos, tareas y rutinas.", status: "En desarrollo" },
+  { name: "COO", role: "Proyectos, hitos, tareas y rutinas; consulta de sucursales en Atlas ONE.", status: "En desarrollo" },
   { name: "CMO", role: "Clientes, prospectos y actividad comercial.", status: "En desarrollo" },
   { name: "CTO", role: "Infraestructura, alertas y repositorios.", status: "En desarrollo" },
   { name: "Consejero de estrategia", role: "Opina con lecturas reales; no ejecuta.", status: "En desarrollo" },
