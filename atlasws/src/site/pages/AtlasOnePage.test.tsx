@@ -92,3 +92,26 @@ test("demo jugable: armar el carrito, cobrar y ver moverse el tablero", () => {
   // Aclara que son datos de ejemplo.
   expect(play.getByText(/productos y precios de ejemplo/)).toBeInTheDocument();
 });
+
+test("la suite: tres aplicaciones en pestañas, con estado, captura y teclado", () => {
+  renderOne();
+  const box = within(screen.getByTestId("app-showcase"));
+  expect(box.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Caja", "Bodega", "Ventas"]);
+  expect(box.getByRole("tab", { name: "Caja" })).toHaveAttribute("aria-selected", "true");
+  expect(box.getByRole("img")).toHaveAttribute("src", "/images/atlas-one/pos-cobrar.webp");
+
+  fireEvent.click(box.getByRole("tab", { name: "Bodega" }));
+  const panel = within(box.getByRole("tabpanel"));
+  expect(panel.getByText("Atlas ONE WMS")).toBeInTheDocument();
+  expect(panel.getByText("MVP")).toBeInTheDocument();
+
+  fireEvent.keyDown(box.getByRole("tablist"), { key: "ArrowRight" });
+  expect(box.getByRole("tab", { name: "Ventas" })).toHaveFocus();
+  expect(box.getByRole("img")).toHaveAttribute("src", "/images/atlas-one/crm-oportunidades.webp");
+  expect(box.getByText(/datos de ejemplo/)).toBeInTheDocument();
+});
+
+test("los clientes pueden entrar a la aplicación", () => {
+  renderOne();
+  expect(screen.getByRole("link", { name: /ya soy cliente/i })).toHaveAttribute("href", "https://app.atlasone.com.mx");
+});
