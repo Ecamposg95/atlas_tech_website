@@ -6,7 +6,7 @@
 
 Sitio corporativo de Atlas Tech · [atlastech.mx](https://atlastech.mx)
 
-`v4.2` · React 19 + TypeScript · 119 pruebas · Identidad Atlas Horizon
+`v4.3` · React 19 + TypeScript · 128 pruebas · Identidad Atlas Horizon
 
 </div>
 
@@ -41,10 +41,10 @@ que corren como demostración y un punto de venta que el visitante puede operar 
 |---|---|---|---|
 | **Atlas Cortex** | Consultoría como servicio, ligada al software. Nuestro equipo, apoyado en la plataforma, entiende la operación, arma el plan y lo lleva a ejecución con evidencia; el agente propone y una persona confirma. | `MVP` | `/cortex` |
 | **Atlas ONE** | Suite para operar negocios físicos: punto de venta, caja, inventario y clientes. | `Validado` | `/atlas-one` |
-| **Atlas Core** | El núcleo de Atlas ONE. Cada otro software de Atlas es un módulo sobre él: Financials (`MVP`), Booking (`MVP`), Print Agent (`Validado`). | por módulo | `/atlas-one` |
+| **Atlas Core** | El núcleo de Atlas ONE. Cada otro software de Atlas es un módulo sobre él: POS, WMS, CRM, People y Financials (`MVP`), Print Agent (`Validado`), Booking (`Concepto`). | por módulo | `/atlas-one` |
 | **Atlas Solutions** | Ingeniería a la medida, integración y consultoría para empresas. | `Validado` | `/portafolio#solutions` |
 | **Atlas Labs** | Unidad de investigación aplicada, en formación. | `Investigación` | `/vision` |
-| Portafolio | Harvestt (inteligencia ciberfísica), SIGMA (gobierno digital), Open Cashback (lealtad programable). | por proyecto | `/portafolio` |
+| Portafolio | Harvestt (inteligencia ciberfísica), CIVIA (gobierno digital), Open Cashback (lealtad programable). | por proyecto | `/portafolio` |
 
 Las cuatro familias de lo que construimos, tal como aparecen en el Home:
 
@@ -73,7 +73,7 @@ graph LR
   Home --> Nos["/nosotros"]
   Home --> Con["/contacto"]
   Port --> H["/proyectos/harvestt"]
-  Port --> S["/proyectos/sigma"]
+  Port --> S["/proyectos/civia"]
   Port --> O["/proyectos/open-cashback"]
 ```
 
@@ -81,12 +81,12 @@ graph LR
 |---|---|
 | `/` | Portada con el titular y el carril de productos, franja en movimiento, cómo funciona, moonshot, **Atlas en números** con línea de tiempo 2016–2026, las cuatro familias con el grafo de Cortex, Atlas ONE, Atlas Solutions, clientes, portafolio |
 | `/cortex` | Grafo de conocimiento, consola del agente con aprobación humana, qué funciona hoy, qué está en construcción y qué es visión; alcance del MVP con criterio de salida; agentes; autonomía progresiva; gobierno |
-| `/atlas-one` | Cifras con fuente, demostraciones de Cobrar y ¿Cómo voy?, **demo jugable de punto de venta**, pantallas por giro, módulos, Atlas Core, giros y precio |
-| `/portafolio` | Harvestt (con el domo geodésico y su panel simulado), SIGMA y Open Cashback; Atlas Solutions con cifras, metodología, casos y modelos de trabajo |
+| `/atlas-one` | Cifras con fuente, **la suite con capturas reales** (Caja, Bodega y Ventas), demostraciones de Cobrar y ¿Cómo voy?, **demo jugable de punto de venta**, pantallas por giro, módulos, Atlas Core, giros y precio |
+| `/portafolio` | Harvestt (con el domo geodésico y su panel simulado), CIVIA y Open Cashback; Atlas Solutions con cifras, metodología, casos y modelos de trabajo |
 | `/vision` | La tesis de largo plazo, con portada Moonshot: siete capas del software, declaración en cuatro tiempos, manifiesto, organización sintética, gobernanza, tres horizontes, hoja de ruta 2026–2040 y Atlas Labs |
 | `/nosotros` | La startup, el moonshot, los reconocimientos y la línea de tiempo |
 | `/contacto` | Agenda una llamada por WhatsApp o correo, sin backend: vista previa del mensaje, qué pasa después, por dónde empezar y preguntas frecuentes |
-| `/proyectos/…` | Detalle de Harvestt, SIGMA y Open Cashback, con estética propia |
+| `/proyectos/…` | Detalle de Harvestt, CIVIA y Open Cashback, con estética propia |
 
 Direcciones anteriores, redirigidas con 301 en el router y en `.htaccess`:
 
@@ -189,6 +189,7 @@ si la persona pidió **reducir el movimiento** en su sistema.
 | Consola del agente | Cortex | La persona escribe, el agente muestra sus pasos, propone y espera la confirmación |
 | Equipo de agentes | Cortex | El orquestador resalta un agente a la vez |
 | Cobrar y ¿Cómo voy? | Home, Atlas ONE | Demostraciones en bucle, sin cifras de operación |
+| La suite | Home, Atlas ONE | Pestañas con capturas de POS, WMS y CRM corriendo en local con datos de ejemplo |
 | **Demo jugable** | Atlas ONE | Punto de venta funcional: giro, carrito, cobro con cambio, ticket y tablero de la sesión |
 | Capas, niveles de acción y hoja de ruta | Visión | Esquemas en bucle de la tesis |
 | Vista previa del mensaje | Contacto | Muestra en vivo el mensaje que se abrirá en WhatsApp |
@@ -212,7 +213,7 @@ precios de ejemplo, nada se guarda ni se envía.
 | Scroll | Lenis, apagado con "reducir movimiento" |
 | SEO | Metadatos por ruta, inyector estático en el build, JSON-LD y sitemap |
 | Animación | CSS y SVG, con ganchos propios; sin WebGL ni librerías de animación |
-| Pruebas | Jest + React Testing Library · 13 suites, 119 pruebas |
+| Pruebas | Jest + React Testing Library · 13 suites, 128 pruebas |
 | Hosting | Hostinger (Apache) |
 
 ```
@@ -232,6 +233,7 @@ atlas_tech_website/
 │       │   │   ├── HeroHorizon      Portada orbital del Home
 │       │   │   ├── CortexVisuals    Grafo, consola del agente y equipo de agentes
 │       │   │   ├── ProductVisuals   Cobrar, ¿Cómo voy? y panel de Harvestt
+│       │   │   ├── AppShowcase     La suite: pestañas con capturas de las aplicaciones
 │       │   │   ├── PosPlayground    Demo jugable de punto de venta
 │       │   │   ├── VisionVisuals    Moonshot, capas, niveles de acción y hoja de ruta
 │       │   │   └── Numbers          Cifras, línea de tiempo y franja en movimiento
@@ -308,6 +310,7 @@ Para cambiar el dominio se edita `siteUrl` en `atlasws/src/seo/seo.config.json` 
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| **v4.3** | 2026-12 | La suite de Atlas ONE: POS, WMS, CRM y People como aplicaciones propias, con capturas reales de las tres primeras. Cortex consulta Atlas ONE y prepara el alta de sucursales (en desarrollo). Acceso directo a la aplicación. |
 | **v4.2** | 2026-11 | Experiencia. Portada orbital y titular nuevo, Atlas en números con línea de tiempo, ilustraciones animadas de Cortex, demo jugable de Atlas ONE, portada Moonshot y esquemas en Visión, Contacto ampliado, aparición al hacer scroll. |
 | **v4.1** | 2026-11 | Visión y arquitectura de producto. Página `/vision`, Atlas Core, Atlas Solutions, cuatro familias con estado, alcance del MVP de Cortex, gobernanza y cifras anuales. Contraluz índigo y mejor contraste en textos tenues. |
 | **v4.0** | 2026-11 | Cortex al frente e identidad Atlas Horizon. Seis páginas nuevas, rutas en español con redirecciones 301, etiquetas de estado y cifras con fuente. Se retiran 305 archivos y 17 dependencias de la plantilla. |

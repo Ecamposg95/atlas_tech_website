@@ -13,15 +13,6 @@
 }
 
 /* La consola del agente */
-.noir .ui-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 64px);
-  align-items: end;
-  margin-bottom: clamp(28px, 4vw, 56px);
-}
-.noir .ui-intro h2 { max-width: 16ch; }
-@media (max-width: 860px) { .noir .ui-intro { grid-template-columns: 1fr; } }
 .noir .agents__orbit { margin-top: clamp(32px, 4vw, 56px); }
 
 .noir .pillar { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(200px, 22vw, 300px); }

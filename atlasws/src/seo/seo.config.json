@@ -68,10 +68,10 @@
     {
       "path": "/atlas-one",
       "title": "Atlas ONE — Punto de venta y operación para negocios físicos",
-      "description": "La suite todo-en-uno para vender, controlar y crecer: punto de venta, caja, inventario y clientes en una sola plataforma. Desde $12 MXN al día, 1 mes gratis.",
+      "description": "La suite todo-en-uno para vender, controlar y crecer: punto de venta, bodega, clientes y personal sobre una misma base. Desde $12 MXN al día, 1 mes gratis.",
       "type": "website",
       "image": "/images/og-atlas.png",
-      "keywords": "Atlas ONE, punto de venta, POS México, software para negocios, inventario, caja, restaurante, barbería, ferretería",
+      "keywords": "Atlas ONE, punto de venta, POS México, software para negocios, inventario, caja, WMS, almacén, CRM, nómina, restaurante, barbería, ferretería",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -80,7 +80,7 @@
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "url": "{siteUrl}/atlas-one",
-          "description": "Suite modular para operar negocios físicos: punto de venta, caja, inventario, clientes y reportes, configurable por giro.",
+          "description": "Suite modular para operar negocios físicos: punto de venta, caja, inventario, almacén, CRM, personal y reportes, configurable por giro.",
           "publisher": {
             "@type": "Organization",
             "name": "Atlas Tech",

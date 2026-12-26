@@ -8,6 +8,7 @@ import { Lockup } from "../components/SiteHeader";
 import { AtlasOneDemosPlayer } from "../../components/AtlasOneDemos/AtlasOneDemos";
 import { PosMock, DashboardMock } from "../components/ProductVisuals";
 import { CountUp } from "../lib/motion";
+import AppShowcase from "../components/AppShowcase";
 import PosPlayground from "../components/PosPlayground";
 import * as one from "../content/atlasOne";
 import { waLink, TRIAL_MESSAGE } from "../lib/whatsapp";
@@ -33,6 +34,9 @@ const AtlasOnePage: React.FC = () => (
           <CtaButton to="#demo" variant="secondary">
             Ver el demo
           </CtaButton>
+          <a className="one-enter" href={one.appUrl} target="_blank" rel="noopener noreferrer">
+            Ya soy cliente: entrar
+          </a>
         </div>
       </div>
     </section>
@@ -60,6 +64,14 @@ const AtlasOnePage: React.FC = () => (
         ))}
       </dl>
       <p className="figure-note">{one.yearFiguresNote}</p>
+    </Section>
+
+    <Section label="La suite" id="suite" className="anchor" testId="one-suite">
+      <div className="ui-intro">
+        <h2>{one.suite.title}</h2>
+        <p className="lead">{one.suite.text}</p>
+      </div>
+      <AppShowcase />
     </Section>
 
     <Section label="Así se ve" testId="one-screens">

@@ -9,6 +9,7 @@ import HeroHorizon from "../components/HeroHorizon";
 import StepsStrip from "../components/StepsStrip";
 import ClientLogos from "../components/ClientLogos";
 import ProjectRows from "../components/ProjectRows";
+import AppShowcase from "../components/AppShowcase";
 import SolutionsBlock from "../components/SolutionsBlock";
 import { PosMock } from "../components/ProductVisuals";
 import { KnowledgeGraph } from "../components/CortexVisuals";
@@ -155,6 +156,10 @@ const HomePage: React.FC = () => {
             </ul>
           </div>
           <PosMock />
+        </div>
+        <div className="one__suite" data-testid="home-suite">
+          <h3 className="one__suite-title">{one.suite.title}</h3>
+          <AppShowcase />
         </div>
       </Section>
 

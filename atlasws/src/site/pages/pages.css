@@ -177,3 +177,14 @@
 .noir .duo--single { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 980px) { .noir .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .noir .cases { grid-template-columns: 1fr; } }
+
+/* Titular a la izquierda y bajada a la derecha, sobre una pieza ancha. */
+.noir .ui-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.noir .ui-intro h2 { max-width: 16ch; }
+@media (max-width: 860px) { .noir .ui-intro { grid-template-columns: 1fr; } }

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { NAV, AtlasMark, Lockup } from "./SiteHeader";
+import { appUrl } from "../content/atlasOne";
 import { EMAIL, WA_NUMBER } from "../lib/whatsapp";
 
 const SOCIAL = [
@@ -28,6 +29,9 @@ const SiteFooter: React.FC = () => (
           </Link>
         ))}
         <Link to="/contacto">Contacto</Link>
+        <a href={appUrl} target="_blank" rel="noopener noreferrer">
+          Entrar a Atlas ONE
+        </a>
       </nav>
 
       <div className="site-footer__col">

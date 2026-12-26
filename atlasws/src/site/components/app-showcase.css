@@ -1,0 +1,61 @@
+/* La suite de Atlas ONE: pestañas por área y captura real en marco de vidrio. */
+.noir .apps__tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+}
+.noir .apps__tab {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 24px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.noir .apps__tab:hover { color: var(--ink); }
+.noir .apps__tab[aria-selected="true"] { background: var(--ink); color: var(--bg); font-weight: 500; }
+.noir .apps__tab:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+.noir .apps__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.noir .apps__panel[hidden] { display: none; }
+.noir .apps__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+.noir .apps__name { color: var(--ink); font-weight: 400; }
+.noir .apps__copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.08; }
+.noir .apps__copy p { margin-top: 14px; color: var(--muted); }
+.noir .apps__copy ul { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.noir .apps__copy li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 0.94rem; line-height: 1.4; }
+
+.noir .apps__shot {
+  margin: 0;
+  padding: clamp(6px, 0.8vw, 12px);
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  background: var(--glass);
+}
+.noir .apps__shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .noir .apps__panel:not([hidden]) .apps__shot { animation: apps-in 0.5s ease both; }
+  @keyframes apps-in { from { opacity: 0; transform: translateY(14px); } }
+}
+@media (max-width: 980px) {
+  .noir .apps__panel { grid-template-columns: minmax(0, 1fr); }
+  .noir .apps__shot { order: -1; }
+}
+@media (max-width: 520px) {
+  .noir .apps__tabs { display: flex; }
+  .noir .apps__tab { flex: 1; padding: 11px 8px; }
+}
