@@ -263,8 +263,11 @@ Requisito: Node.js 18 o superior.
 cd atlasws
 npm ci
 npm start                                        # http://localhost:3000
+npm run typecheck                                # tipos
 CI=true npx react-scripts test --watchAll=false  # pruebas
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) corre tipos, pruebas y build en cada pull request y en `main`.
 
 Para leer la documentación con formato, desde la raíz del repositorio:
 
@@ -283,6 +286,8 @@ o compilar y servir `build/`.
 cd atlasws
 CI=false npm run build    # el postbuild inyecta SEO por ruta, sitemap y robots
 ```
+
+El build no genera mapas de código (`atlasws/.env.production`), para no publicar el código fuente original.
 
 1. En hPanel, abrir el administrador de archivos en `public_html`.
 2. Subir **todo el contenido de `atlasws/build/`**, incluido el `.htaccess` oculto. El build genera un archivo por ruta (`cortex.html`, `proyectos/harvestt.html`) que el `.htaccess` sirve sin extensión; lo que no existe responde 404.

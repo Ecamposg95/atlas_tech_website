@@ -9,7 +9,7 @@ export const canAnimate = (): boolean =>
   !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 // true mientras el elemento está en pantalla (o siempre, si no se puede animar).
-export function useInView<T extends Element>(threshold = 0.25): [React.RefObject<T>, boolean] {
+export function useInView<T extends Element>(threshold = 0.25): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(!canAnimate());
   useEffect(() => {
@@ -76,7 +76,7 @@ export const CountUp: React.FC<{ value: string }> = ({ value }) => {
 
 // Aparición al hacer scroll: marca con .is-in cada bloque cuando entra en pantalla.
 // La clase .reveal-on solo se pone si se puede animar, así nada queda oculto sin JS.
-export function useReveal(root: React.RefObject<HTMLElement>, key: string) {
+export function useReveal(root: React.RefObject<HTMLElement | null>, key: string) {
   useEffect(() => {
     const el = root.current;
     if (!el || !canAnimate()) return;

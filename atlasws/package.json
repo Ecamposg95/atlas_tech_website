@@ -30,6 +30,7 @@
     "optimize-images": "node scripts/optimize-images.cjs",
     "gen-favicons": "node scripts/gen-favicons.cjs",
     "test": "react-scripts test",
+    "typecheck": "tsc --noEmit",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

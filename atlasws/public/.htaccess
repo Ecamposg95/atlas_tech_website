@@ -30,6 +30,9 @@ Options -Indexes
   RewriteRule ^proyectos/atlas-one/?$ /atlas-one [R=301,L]
   RewriteRule ^proyectos/sigma/?$ /proyectos/civia [R=301,L]
 
+  # Imagen para redes: era PNG; enlaces ya compartidos pueden seguir pidiéndola.
+  RewriteRule ^images/og-atlas\.png$ /images/og-atlas.jpg [R=301,L]
+
   # --- Páginas por ruta, sin salto extra ---
   # El build genera un archivo por ruta (cortex.html, proyectos/harvestt.html…),
   # no una carpeta: así Apache no redirige /cortex → /cortex/.
