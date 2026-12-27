@@ -4,7 +4,7 @@
   "titleTemplate": "%s | Atlas Tech",
   "locale": "es_MX",
   "twitter": "@atlastech",
-  "defaultImage": "/images/og-atlas.png",
+  "defaultImage": "/images/og-atlas.jpg",
   "themeColor": "#050505",
   "organization": {
     "name": "Atlas Tech",
@@ -18,7 +18,7 @@
       "title": "Atlas Tech — Sistemas agénticos y consultoría como servicio | Atlas Cortex",
       "description": "Lleva tu empresa a la frontera de lo posible. Atlas Tech combina agentes de IA, software de operación e ingeniería para llevar tu empresa de la intención a la ejecución verificable.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "keywords": "Atlas Tech, Atlas Cortex, sistemas agénticos, agentes de IA, consulting as a service, ontologías de conocimiento, automatización empresarial, Atlas ONE, México",
       "jsonld": [
         {
@@ -46,7 +46,7 @@
       "title": "Atlas Cortex — Consulting as a Service con agentes de IA",
       "description": "De la intención empresarial a la ejecución verificable. Nuestro equipo diagnostica tu operación y arma el plan; el agente propone cada acción y tú la apruebas.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "keywords": "Atlas Cortex, consulting as a service, agentes de IA, sistemas agénticos, automatización de procesos, orquestación de agentes, consultoría con IA",
       "jsonld": [
         {
@@ -70,7 +70,7 @@
       "title": "Atlas ONE — Punto de venta y operación para negocios físicos",
       "description": "La suite todo-en-uno para vender, controlar y crecer: punto de venta, bodega, clientes y personal sobre una misma base. Desde $12 MXN al día, 1 mes gratis.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "keywords": "Atlas ONE, punto de venta, POS México, software para negocios, inventario, caja, WMS, almacén, CRM, nómina, restaurante, barbería, ferretería",
       "jsonld": [
         {
@@ -94,7 +94,7 @@
       "title": "Portafolio — Harvestt, CIVIA y Open Cashback",
       "description": "Proyectos propios además de Cortex y Atlas ONE: agrotecnología premiada, gobierno digital y lealtad programable. Cada uno con su etapa real.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "jsonld": []
     },
     {
@@ -102,7 +102,7 @@
       "title": "Visión — de agentes a organizaciones sintéticas",
       "description": "Ingeniería para el futuro de las organizaciones. Construimos sistemas agénticos hoy e investigamos organizaciones sintéticas: personas y agentes con gobernanza humana.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "jsonld": []
     },
     {
@@ -110,7 +110,7 @@
       "title": "Nosotros — la startup detrás de Atlas Cortex y Atlas ONE",
       "description": "Somos una startup de Ciudad de México. Construimos sistemas agénticos hoy; nuestro moonshot es la ingeniería de organizaciones sintéticas.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "jsonld": []
     },
     {
@@ -118,7 +118,7 @@
       "title": "Agenda una llamada",
       "description": "Cuéntanos qué proceso quieres automatizar. Te respondemos por WhatsApp o correo y te decimos con franqueza qué podemos ejecutar hoy.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "jsonld": []
     },
     {
@@ -147,7 +147,7 @@
       "title": "CIVIA — plataforma GovTech para organismos operadores de agua",
       "description": "CIVIA Agua convierte cada reporte ciudadano en una orden de trabajo trazable: atención, operación, pipas, calidad del agua, inspecciones y tablero ejecutivo. MVP en demostración.",
       "type": "website",
-      "image": "/images/og-atlas.png",
+      "image": "/images/og-atlas.jpg",
       "keywords": "CIVIA, GovTech, organismos operadores de agua, atención ciudadana, órdenes de trabajo, gobierno digital, Atlas Tech",
       "jsonld": [
         {
