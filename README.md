@@ -6,7 +6,7 @@
 
 Sitio corporativo de Atlas Tech · [atlastech.mx](https://atlastech.mx)
 
-`v4.3` · React 19 + TypeScript · 128 pruebas · Identidad Atlas Horizon
+`v4.3` · React 19 + TypeScript · 129 pruebas · Identidad Atlas Horizon
 
 </div>
 
@@ -120,13 +120,12 @@ Direcciones anteriores, redirigidas con 301 en el router y en `.htaccess`:
 | $80.1M MXN en ventas registradas | Home, Atlas ONE | Datos de operación de Atlas ONE · 90 días · corte 09.09.2026 |
 | 134,844 tickets procesados | Home, Atlas ONE | Mismo periodo y corte |
 | $593.93 de ticket promedio | Home, Atlas ONE | Mismo periodo y corte |
-| $350M MXN procesados | Home, Atlas ONE | Datos de operación de Atlas ONE · 2026 |
 | 13 sucursales activas | Home, Atlas ONE | Datos de operación de Atlas ONE · 2026 |
 | 7 clientes enterprise · 25 integraciones · 100+ usuarios · MVP en 2 semanas | Home, Portafolio | Atlas Tech, datos internos · 2026 |
 | 13 reconocimientos internacionales | Home, Nosotros | 2016–2021 |
 
 El Home reúne todas en la sección **Atlas en números** (`content/figures.ts`), agrupadas por origen y cada
-grupo con su pie de fuente. Los acumulados históricos de Atlas ONE se agregan ahí cuando haya fecha de corte.
+grupo con su pie de fuente. El acumulado anual de Atlas ONE se retiró el 30.12.2026 y vuelve cuando haya monto exacto y fecha de corte.
 
 El contenido vive como datos tipados en `atlasws/src/site/content/` y lo protege `content.test.ts`: las
 pruebas fallan ante una cifra sin fuente, un término prohibido, un mensaje en inglés o un estado distinto
@@ -213,7 +212,7 @@ precios de ejemplo, nada se guarda ni se envía.
 | Scroll | Lenis, apagado con "reducir movimiento" |
 | SEO | Metadatos por ruta, inyector estático en el build, JSON-LD y sitemap |
 | Animación | CSS y SVG, con ganchos propios; sin WebGL ni librerías de animación |
-| Pruebas | Jest + React Testing Library · 13 suites, 128 pruebas |
+| Pruebas | Jest + React Testing Library · 13 suites, 129 pruebas |
 | Hosting | Hostinger (Apache) |
 
 ```

@@ -28,9 +28,8 @@ export const figures: Figure[] = [
 ];
 
 // Cifras anuales (brochure 2026, p. 06; autorizadas en la skill de marca).
-// Llevan fuente y periodo; falta la fecha de corte exacta (pendiente de los founders).
+// El acumulado de 2026 se retiró el 30.12.2026: vuelve cuando haya monto exacto y fecha de corte.
 export const yearFigures: { value: string; label: string }[] = [
-  { value: "$350M MXN", label: "procesados en la plataforma durante 2026" },
   { value: "13", label: "sucursales activas operando sobre Atlas ONE" },
 ];
 export const yearFiguresNote = "Fuente: datos de operación de Atlas ONE. Periodo: 2026.";
@@ -155,8 +154,11 @@ export const verticals: string[] = [
   "Custom",
 ];
 
+// Mínimos de la tabla de planes: ONE FREE $0 y ONE START $499 al mes
+// (repo atlas-one, app/services/plans.py). Si cambia la tabla, cambia aquí y en seo.config.json.
 export const pricing = {
-  from: "Desde $12 MXN al día",
+  from: "Plan gratis. De pago desde $499 MXN al mes, más IVA",
+  paidFrom: "$499 MXN al mes, más IVA",
   trial: "1 mes gratis",
   text: "Un mes para validar en operación real. Crece dentro del sistema, sin reinstalar nada: cada mejora es activación, no migración.",
 };

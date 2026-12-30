@@ -26,7 +26,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "¿Puedo probar Atlas ONE antes de pagar?",
-    a: `Sí: ${one.pricing.trial.toLowerCase()} para validarlo en operación real. Después, ${one.pricing.from.toLowerCase()}.`,
+    a: `Sí: ${one.pricing.trial.toLowerCase()} para validarlo en operación real. Después eliges: el plan gratis o uno de pago desde ${one.pricing.paidFrom}.`,
   },
   {
     q: "¿Hacen desarrollos a la medida?",

@@ -1,7 +1,7 @@
 // ============================================================
 // Atlas en números — todas las cifras publicadas, agrupadas por origen.
 // Cada grupo lleva su pie de fuente y periodo. No se agregan cifras sin fuente:
-// los acumulados históricos de Atlas ONE entran aquí cuando los founders den el corte.
+// el acumulado anual de Atlas ONE entra aquí cuando los founders den monto exacto y corte.
 // ============================================================
 import * as one from "./atlasOne";
 import * as solutions from "./solutions";
@@ -18,16 +18,10 @@ const f0 = one.figures[0];
 
 export const figureGroups: FigureGroup[] = [
   {
-    id: "anual",
-    title: "Atlas ONE · 2026",
-    items: one.yearFigures,
-    note: one.yearFiguresNote,
-  },
-  {
     id: "operacion",
-    title: "Atlas ONE · últimos 90 días",
-    items: one.figures.map((f) => ({ value: f.value, label: `${f.label} en Atlas ONE` })),
-    note: `Fuente: ${f0.source}. Periodo: ${f0.period}. Corte: ${f0.cutoff}.`,
+    title: "Atlas ONE en operación",
+    items: [...one.figures.map((f) => ({ value: f.value, label: `${f.label} en Atlas ONE` })), ...one.yearFigures],
+    note: `Fuente: ${f0.source}. Ventas, tickets y promedio: ${f0.period}, corte: ${f0.cutoff}. Sucursales: 2026.`,
   },
   {
     id: "solutions",

@@ -17,7 +17,7 @@ test("no aparecen metas aspiracionales", () => {
 
 // Autorizadas por la skill de marca y publicadas en el brochure institucional 2026.
 test("cifras anuales y de Atlas Solutions: las autorizadas, con fuente y periodo", () => {
-  expect(atlasOne.yearFigures.map((f) => f.value)).toEqual(["$350M MXN", "13"]);
+  expect(atlasOne.yearFigures.map((f) => f.value)).toEqual(["13"]);
   expect(atlasOne.yearFiguresNote).toMatch(/Fuente: .+ Periodo: 2026/);
   expect(solutions.figures.map((f) => f.value)).toEqual(["7", "25", "100+", "2 sem"]);
   expect(solutions.figuresNote).toMatch(/Fuente: .+ Periodo: 2026/);
@@ -120,9 +120,14 @@ test("Cortex sobre Atlas ONE: se presenta en desarrollo y con confirmación huma
   expect(cap?.text).toMatch(/persona la confirma/);
 });
 
+test("no vuelven el precio por día ni el acumulado sin corte", () => {
+  expect(all).not.toMatch(/\$12 MXN|350 ?M/);
+});
+
 test("Atlas ONE: 11 giros, precio y stack real", () => {
   expect(atlasOne.verticals).toHaveLength(11);
-  expect(atlasOne.pricing.from).toBe("Desde $12 MXN al día");
+  expect(atlasOne.pricing.from).toBe("Plan gratis. De pago desde $499 MXN al mes, más IVA");
+  expect(atlasOne.pricing.from).toContain(atlasOne.pricing.paidFrom);
   expect(atlasOne.pricing.trial).toBe("1 mes gratis");
   expect(atlasOne.stack.join(" ")).toMatch(/FastAPI/);
   expect(atlasOne.stack.join(" ")).not.toMatch(/Node|Railway/i);
