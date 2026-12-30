@@ -53,15 +53,16 @@ test("Atlas en números: todas las cifras publicadas, por origen y con su fuente
   renderHome();
   const sec = screen.getByTestId("sec-cifras");
   const nums = within(sec).getByTestId("numbers");
-  ["$350M MXN", "$80.1M MXN", "134,844", "$593.93", "7", "25", "100+", "2 sem", "2016"].forEach((v) =>
+  ["$80.1M MXN", "134,844", "$593.93", "7", "25", "100+", "2 sem", "2016"].forEach((v) =>
     expect(within(nums).getByText(v)).toBeInTheDocument()
   );
+  expect(within(nums).getByText(/sucursales activas/)).toBeInTheDocument();
   // Las cifras de operación dicen de qué producto son: no deben leerse como tracción de Cortex.
   expect(within(nums).getAllByText(/en Atlas ONE/)).toHaveLength(3);
   expect(within(nums).getByText(/2016–2021/, { selector: "dd" })).toBeInTheDocument();
   // Cada grupo trae su pie de fuente.
-  expect(within(nums).getAllByText(/^Fuente:/)).toHaveLength(4);
-  expect(within(nums).getByText(/Corte: 09\.09\.2026/)).toBeInTheDocument();
+  expect(within(nums).getAllByText(/^Fuente:/)).toHaveLength(3);
+  expect(within(nums).getByText(/corte: 09\.09\.2026/)).toBeInTheDocument();
   // Línea de tiempo de 2016 a 2026.
   expect(within(within(sec).getByTestId("timeline")).getAllByRole("listitem")).toHaveLength(6);
 });

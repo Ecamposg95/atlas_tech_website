@@ -43,7 +43,7 @@ test("cifras con pie de fuente", () => {
   expect(screen.getByText("134,844")).toBeInTheDocument();
   // Una nota por bloque de cifras: las de 90 días (con corte) y las anuales.
   expect(screen.getAllByText(/Fuente: datos de operación de Atlas ONE/)).toHaveLength(2);
-  expect(within(screen.getByTestId("one-year")).getByText("$350M MXN")).toBeInTheDocument();
+  expect(within(screen.getByTestId("one-year")).getByText("13")).toBeInTheDocument();
 });
 
 test("monta el demo interactivo y lista los 11 giros", () => {
